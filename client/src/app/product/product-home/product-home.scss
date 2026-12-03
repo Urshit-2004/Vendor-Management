@@ -1,0 +1,19 @@
+mat-list-item:nth-child(odd) {
+  background-color: white;
+}
+
+mat-list-item {
+  border-radius: 10px;
+}
+
+.material-icons.addicon {
+  font-size: 15vw;
+  position: fixed;
+  bottom: 4rem;
+  right: 1rem;
+  padding: 0;
+  width: auto;
+  height: auto;
+  z-index: 1000;
+  cursor: pointer;
+}

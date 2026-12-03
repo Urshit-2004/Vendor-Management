@@ -1,0 +1,67 @@
+<mat-card>
+  <mat-card-content>
+    @if (hasProductSelected()) {
+      <mat-card-title align="center" style="margin: 1rem">
+        {{ newProduct() ? 'New Product' : 'Product Details' }}
+      </mat-card-title>
+
+      <app-product-details
+        [product]="productInDetail()"
+        [existingIds]="productIds()"
+        (saved)="saveProduct($event)"
+        (deleted)="deleteProduct($event)"
+        (closed)="refresh()"
+      />
+    } @else {
+      <mat-card-title align="center" style="margin: 1rem"> Products </mat-card-title>
+
+      <div style="display: grid; grid-template-columns: 1fr 1.5fr 1.5fr; text-align: center">
+        <div
+          style="padding: 0.75rem; background: #f8f8fc; cursor: pointer"
+          (click)="sortProducts()"
+        >
+          ID
+          @if (sortDirection === 'asc') {
+            ↑
+          } @else {
+            ↓
+          }
+        </div>
+        <div style="padding: 0.75rem; background: #f8f8fc">Name</div>
+        <div style="padding: 0.75rem; background: #f8f8fc">Vendor</div>
+
+        @for (product of products(); track $index) {
+          <div
+            [style.background]="$index % 2 === 0 ? '#ffffff' : '#f8f8fc'"
+            style="padding: 0.75rem; border-top: 1px solid #ddd"
+            (click)="selectProduct(product)"
+          >
+            {{ product.ID }}
+          </div>
+
+          <div
+            [style.background]="$index % 2 === 0 ? '#ffffff' : '#f8f8fc'"
+            style="padding: 0.75rem; border-top: 1px solid #ddd"
+            (click)="selectProduct(product)"
+          >
+            {{ product.name }}
+          </div>
+
+          <div
+            [style.background]="$index % 2 === 0 ? '#ffffff' : '#f8f8fc'"
+            style="padding: 0.75rem; border-top: 1px solid #ddd"
+            (click)="selectProduct(product)"
+          >
+            {{ getVendorName(product.vendorId) }}
+          </div>
+        }
+      </div>
+    }
+  </mat-card-content>
+</mat-card>
+
+@if (!hasProductSelected()) {
+  <mat-icon (click)="addNewProduct()" matTooltip="Add New Product" class="addicon" color="primary">
+    control_point
+  </mat-icon>
+}

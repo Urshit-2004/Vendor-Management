@@ -1,0 +1,37 @@
+<mat-card>
+  <mat-card-title style="text-align: center; margin: 1rem"> Purchase Order Viewer </mat-card-title>
+
+  <mat-card-content>
+    <app-vendor-dropdown (selected)="vendorSelected($event)" />
+
+    <app-purchase-order-dropdown
+      [vendorId]="this.vendorId()"
+      (selected)="purchaseOrderSelected($event)"
+    />
+
+    @if (purchaseOrder().ID > 0) {
+      <mat-card-title style="text-align: center; margin: 1rem">
+        PO # {{ purchaseOrder().ID }}
+      </mat-card-title>
+
+      <mat-card-content style="text-align: center; margin: 1rem">
+        {{ purchaseOrder().date.substring(0, 10) }}
+      </mat-card-content>
+    }
+
+    @if (purchaseOrderLineItems().length > 0) {
+      <app-purchase-order-table
+        [purchaseOrderProducts]="vendorProducts()"
+        [purchaseOrderLineItems]="purchaseOrderLineItems()"
+      />
+    }
+
+    @if (purchaseOrder().ID > 0) {
+      <div style="display: flex; justify-content: center; margin-top: 1em">
+        <button mat-raised-button type="button" style="color: green" (click)="viewPDF()">
+          View PDF
+        </button>
+      </div>
+    }
+  </mat-card-content>
+</mat-card>
